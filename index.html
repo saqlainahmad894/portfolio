@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Saqlain Ahmad, full-stack developer: PHP, Java, JavaScript, AWS. Projects and notes.">
+<title>Saqlain Ahmad, full-stack developer</title>
+<meta property="og:title" content="Saqlain Ahmad, full-stack developer"><meta property="og:description" content="PHP, Java, Flutter and AWS projects, plus notes on S3, ECS and ElastiCache."><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Saqlain Ahmad","jobTitle":"Full-stack developer","knowsAbout":["PHP","Java","Flutter","AWS","JavaScript"]}</script>
+<link rel="icon" href="assets/imgs/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=JetBrains+Mono&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['"Instrument Sans"','system-ui','sans-serif'], mono: ['"JetBrains Mono"','ui-monospace','monospace'] },
+  colors: { bg:'#111110', surf:'#181816', rais:'#20201d', ink:'#f1eee7', ink2:'#b4b0a6', ink3:'#8a877e', acc:'#f0b35a' },
+  keyframes: { mq:{to:{transform:'translateX(-50%)'}}, rise:{ from:{opacity:0,transform:'translateY(16px)'}, to:{opacity:1,transform:'none'} }, line:{ from:{opacity:0,transform:'translateX(-6px)'}, to:{opacity:1,transform:'none'} } },
+  animation: { rise:'rise .7s cubic-bezier(.2,.7,.2,1) both', line:'line .4s cubic-bezier(.2,.7,.2,1) both' }
+}}}
+</script>
+<style>
+  .rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+  .rv.in{opacity:1;transform:none}
+  .rv[data-a=left]{transform:translateX(-40px)}.rv[data-a=right]{transform:translateX(40px)}
+  .rv[data-a=zoom]{transform:scale(.88)}.rv[data-a=blur]{filter:blur(12px);transform:translateY(8px)}
+  .rv[data-a=clip]{opacity:1;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.2,.7,.2,1)}
+  .rv[data-a=flip]{transform:perspective(800px) rotateX(24deg) translateY(24px);transform-origin:top}
+  .rv.in[data-a]{transform:none;filter:none;clip-path:inset(0)}
+  .spot-card img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.spot-card:hover img{transform:scale(1.07)}
+  #curtain{animation:cur .9s cubic-bezier(.7,0,.2,1) .15s forwards}@keyframes cur{to{transform:translateY(-100%)}}
+  #ring{transition:width .25s,height .25s,background-color .25s,opacity .25s}
+  nav.sticky{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .tilt{transition:transform .2s ease-out;will-change:transform}
+  .fill{transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+  .in .fill{transform:none}
+  .spot{background:radial-gradient(320px circle at var(--x,50%) var(--y,50%),rgba(240,179,90,.10),transparent 60%)}
+  details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+  details[open] .chev{transform:rotate(180deg)}
+  @media (prefers-reduced-motion:reduce){.rv,.fill{transition:none;opacity:1;transform:none}*{animation:none!important}}
+</style>
+</head>
+<body class="bg-bg text-ink2 font-sans antialiased selection:bg-acc selection:text-black">
+
+<div id="curtain" class="pointer-events-none fixed inset-0 z-[60] bg-bg"></div><div id="ring" class="pointer-events-none fixed left-0 top-0 z-50 hidden h-8 w-8 rounded-full border border-acc/70 mix-blend-difference [@media(pointer:fine)]:block" style="opacity:0"></div>
+<!-- scroll progress -->
+<div id="bar" class="fixed top-0 left-0 z-30 h-0.5 w-full origin-left scale-x-0 bg-acc"></div>
+
+<nav class="sticky top-0 z-20 h-16 border-b border-white/10 bg-bg/85 backdrop-blur">
+  <div class="mx-auto flex h-full max-w-6xl items-center gap-8 px-6">
+    <a href="#home" class="mr-auto font-medium text-ink">Saqlain<span class="text-acc">.</span>Ahmad</a>
+    <div id="links" class="absolute left-0 right-0 top-16 hidden flex-col gap-1 border-b border-white/10 bg-bg p-4 text-sm md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0">
+      <a class="rounded-lg px-3 py-2 transition-colors hover:bg-surf hover:text-ink" href="#about">About</a>
+      <a class="rounded-lg px-3 py-2 transition-colors hover:bg-surf hover:text-ink" href="#projects">Projects</a>
+      <a class="rounded-lg px-3 py-2 transition-colors hover:bg-surf hover:text-ink" href="#skills">Skills</a>
+      <a class="rounded-lg px-3 py-2 transition-colors hover:bg-surf hover:text-ink" href="#blog">Blog</a>
+      <a class="rounded-lg px-3 py-2 transition-colors hover:bg-surf hover:text-ink" href="#contact">Contact</a>
+    </div>
+    <a href="assets/Saqlain_Ahmad.pdf" target="_blank" rel="noopener" class="hidden h-9 items-center rounded-[10px] border border-white/15 px-4 text-sm text-ink transition-colors hover:bg-surf sm:inline-flex">Download CV</a>
+    <button id="menu" class="h-9 rounded-[10px] border border-white/15 px-4 text-sm text-ink md:hidden" aria-label="Menu">Menu</button>
+  </div>
+</nav>
+
+<!-- hero -->
+<header id="home" class="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+  <div>
+    <p class="animate-rise font-mono text-sm text-ink3"><span class="text-acc">~/</span>saqlain-ahmad</p>
+    <h1 class="mt-6 animate-rise text-5xl font-medium leading-none tracking-tighter text-ink [animation-delay:100ms] sm:text-7xl">Full-stack developer. <span class="text-ink3">Freelance.</span></h1>
+    <p class="mt-6 max-w-md animate-rise text-lg [animation-delay:200ms]">I build <span class="relative inline-block h-7 w-44 overflow-hidden align-bottom"><span id="rot" class="absolute left-0 top-0 text-acc transition-all duration-500">web apps</span></span> in PHP, Java and Flutter, and ship them on AWS.</p>
+    <div class="mt-10 flex animate-rise flex-wrap gap-3 [animation-delay:300ms]">
+      <a href="#contact" class="inline-flex h-11 items-center rounded-[10px] bg-acc px-5 font-medium text-[#1a1408] transition hover:bg-[#f5c27a] active:scale-[.98]">Hire me</a>
+      <a href="#projects" class="inline-flex h-11 items-center rounded-[10px] border border-white/15 px-5 font-medium text-ink transition hover:bg-surf active:scale-[.98]">See projects</a>
+    </div>
+    <ul class="mt-14 flex animate-rise flex-wrap gap-2 font-mono text-[13px] [animation-delay:400ms]">
+      <li class="rounded-lg border border-white/10 px-3 py-1">PHP</li><li class="rounded-lg border border-white/10 px-3 py-1">Java</li><li class="rounded-lg border border-white/10 px-3 py-1">JavaScript</li><li class="rounded-lg border border-white/10 px-3 py-1">MySQL</li><li class="rounded-lg border border-white/10 px-3 py-1">Flutter</li><li class="rounded-lg border border-white/10 px-3 py-1">AWS</li><li class="rounded-lg border border-white/10 px-3 py-1">Agentic AI</li>
+    </ul>
+  </div>
+
+  <div id="stage" class="relative mx-auto aspect-[4/5] w-full max-w-lg animate-rise overflow-hidden rounded-3xl border border-white/10 bg-surf [animation-delay:200ms]">
+    <div id="grid" class="absolute -inset-10 [background-image:linear-gradient(rgba(241,238,231,.09)_1px,transparent_1px),linear-gradient(90deg,rgba(241,238,231,.09)_1px,transparent_1px)] [background-size:40px_40px] [mask-image:linear-gradient(#000_20%,transparent_85%)]"></div>
+    <img id="portrait" src="assets/imgs/man.png" alt="Portrait of Saqlain Ahmad" width="1012" height="1374" class="absolute bottom-0 right-[4%] h-[96%] w-auto transition-transform duration-300 ease-out [filter:drop-shadow(0_24px_32px_rgba(0,0,0,.45))]">
+    <div aria-hidden="true" class="absolute bottom-5 left-5 w-[min(340px,80%)] overflow-hidden rounded-2xl border border-white/15 bg-bg/90 shadow-2xl backdrop-blur">
+      <div class="flex items-center gap-2 border-b border-white/10 px-4 py-3 font-mono text-xs text-ink3"><i class="h-2 w-2 rounded-full bg-white/15"></i><i class="h-2 w-2 rounded-full bg-white/15"></i><i class="h-2 w-2 rounded-full bg-white/15"></i><span class="ml-2">deploy.sh</span></div>
+      <pre class="whitespace-normal p-4 font-mono text-[13px] leading-7"><span class="block animate-line [animation-delay:700ms]"><span class="text-ink3">$</span> <span class="text-ink">docker build -t app .</span></span><span class="block animate-line [animation-delay:900ms]"><span class="text-ink3">$</span> <span class="text-ink">aws ecs update-service</span></span><span class="block animate-line [animation-delay:1100ms]"><span class="text-ink3">#</span> s3 · ec2 · elasticache</span><span class="block animate-line [animation-delay:1300ms]"><span class="text-acc">✓</span> deployed <span class="inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-acc"></span></span></pre>
+    </div>
+  </div>
+</header>
+
+<div class="overflow-hidden border-y border-white/10 py-5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]" aria-hidden="true"><div class="flex w-max animate-[mq_32s_linear_infinite] gap-12 font-mono text-sm text-ink3 hover:[animation-play-state:paused]" id="mq"></div></div>
+
+<!-- about -->
+<section id="about" class="border-t border-white/10 py-24">
+  <div class="mx-auto grid max-w-6xl gap-16 px-6 lg:grid-cols-[1.2fr_1fr]">
+    <div class="rv">
+      <p class="mb-4 font-mono text-sm text-acc">01 / about</p>
+      <h2 class="text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl">Developer who listens before building</h2>
+      <p class="mt-6 max-w-xl text-lg">Full-stack developer with experience in PHP, Java, HTML, CSS and JavaScript. Currently expanding into Node.js, DevOps and AWS.</p>
+      <p class="mt-4 max-w-xl text-lg">Known for collaborative teamwork, active listening and critical thinking.</p>
+      <div class="mt-10 flex gap-10 text-ink"><div><output data-u="" data-to="5" class="text-4xl font-medium tabular-nums">0</output><p class="font-mono text-xs text-ink3">projects</p></div><div><output data-u="" data-to="3" class="text-4xl font-medium tabular-nums">0</output><p class="font-mono text-xs text-ink3">notes</p></div><div><output data-u="" data-to="11" class="text-4xl font-medium tabular-nums">0</output><p class="font-mono text-xs text-ink3">skills</p></div></div>
+      <a href="assets/Saqlain_Ahmad.pdf" target="_blank" rel="noopener" class="mt-8 inline-flex h-11 items-center rounded-[10px] border border-white/15 px-5 font-medium text-ink transition hover:bg-surf">Download CV</a>
+    </div>
+    <dl class="rv border-t border-white/10 text-ink [--d:120ms]">
+      <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-white/10 py-4"><dt class="pt-0.5 font-mono text-[13px] text-ink3">Focus</dt><dd>Full-stack web</dd></div>
+      <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-white/10 py-4"><dt class="pt-0.5 font-mono text-[13px] text-ink3">Backend</dt><dd>PHP, Java, MySQL</dd></div>
+      <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-white/10 py-4"><dt class="pt-0.5 font-mono text-[13px] text-ink3">Mobile</dt><dd>Flutter, Dart</dd></div>
+      <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-white/10 py-4"><dt class="pt-0.5 font-mono text-[13px] text-ink3">AI</dt><dd>Agentic skills and workflows</div>
+      <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-white/10 py-4"><dt class="pt-0.5 font-mono text-[13px] text-ink3">Frontend</dt><dd>HTML, CSS, JavaScript</dd></div>
+      <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-white/10 py-4"><dt class="pt-0.5 font-mono text-[13px] text-ink3">Cloud</dt><dd>S3, EC2, ECS, ElastiCache</dd></div>
+      <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-white/10 py-4"><dt class="pt-0.5 font-mono text-[13px] text-ink3">Work</dt><dd>Freelance</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- projects -->
+<section id="projects" class="border-t border-white/10 py-24">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="rv mb-14 max-w-xl"><p class="mb-4 font-mono text-sm text-acc">02 / projects</p><h2 class="text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl">Things I've built</h2></div>
+    <div class="grid gap-4 md:grid-cols-6">
+      <article class="rv spot-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surf p-8 transition-colors hover:border-white/20 md:col-span-4 [--d:0ms]">
+        <div class="spot pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"></div>
+        <img src="assets/imgs/shipping.png" alt="Shipping routes map" loading="lazy" class="-mx-8 -mt-8 mb-6 h-52 w-[calc(100%+4rem)] max-w-none object-cover object-top">
+        <p class="font-mono text-xs text-ink3">Website + panel</p>
+        <h3 class="mt-3 text-2xl font-medium text-ink">Shipping operations portal</h3>
+        <p class="mt-3 max-w-lg">Public site with a private staff panel: enquiries, shipments, payments and tracking. Plain PHP, no framework.</p>
+        <ul class="mt-auto flex flex-wrap gap-2 pt-8 font-mono text-xs"><li class="rounded-md border border-white/10 px-2 py-1">PHP 8</li><li class="rounded-md border border-white/10 px-2 py-1">Vanilla JS</li><li class="rounded-md border border-white/10 px-2 py-1">MySQL</li></ul>
+      </article>
+      <article class="rv spot-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surf p-8 transition-colors hover:border-white/20 md:col-span-2 [--d:80ms]">
+        <div class="spot pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"></div>
+        <img src="assets/imgs/dashboard.png" alt="ECS CPU charts" loading="lazy" class="-mx-8 -mt-8 mb-6 h-52 w-[calc(100%+4rem)] max-w-none object-cover object-top">
+        <p class="font-mono text-xs text-ink3">Admin dashboard</p>
+        <h3 class="mt-3 text-2xl font-medium text-ink">Security operations dashboard</h3>
+        <p class="mt-3">Tracks blocked traffic with charts and exports, built on the AWS SDK.</p>
+        <ul class="mt-auto flex flex-wrap gap-2 pt-8 font-mono text-xs"><li class="rounded-md border border-white/10 px-2 py-1">PHP</li><li class="rounded-md border border-white/10 px-2 py-1">AWS</li></ul>
+      </article>
+      <article class="rv spot-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surf p-8 transition-colors hover:border-white/20 md:col-span-2 [--d:0ms]">
+        <div class="spot pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"></div>
+        <img src="assets/imgs/saas.png" alt="SaaS features page" loading="lazy" class="-mx-8 -mt-8 mb-6 h-52 w-[calc(100%+4rem)] max-w-none object-cover object-top">
+        <p class="font-mono text-xs text-ink3">Multi-tenant SaaS</p>
+        <h3 class="mt-3 text-2xl font-medium text-ink">SaaS platform</h3>
+        <p class="mt-3">Multi-tenant backend, web dashboard and Flutter app for shops and broadband providers.</p>
+        <ul class="mt-auto flex flex-wrap gap-2 pt-8 font-mono text-xs"><li class="rounded-md border border-white/10 px-2 py-1">PHP</li><li class="rounded-md border border-white/10 px-2 py-1">MySQL</li><li class="rounded-md border border-white/10 px-2 py-1">Flutter</li></ul>
+      </article>
+      <article class="rv spot-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surf p-8 transition-colors hover:border-white/20 md:col-span-2 [--d:160ms]">
+        <div class="spot pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"></div>
+        <img src="assets/imgs/onestpay.jpg" alt="OnestPay home screen" loading="lazy" class="-mx-8 -mt-8 mb-6 h-52 w-[calc(100%+4rem)] max-w-none object-cover object-top">
+        <p class="font-mono text-xs text-ink3">Flutter app</p>
+        <h3 class="mt-3 text-2xl font-medium text-ink">OnestPay</h3>
+        <p class="mt-3">Payments app: pay in stores with your existing debit card and earn cashback. Wallet, payment codes and reports.</p>
+        <ul class="mt-auto flex flex-wrap gap-2 pt-8 font-mono text-xs"><li class="rounded-md border border-white/10 px-2 py-1">Flutter</li><li class="rounded-md border border-white/10 px-2 py-1">GetX</li></ul>
+      </article>
+      <article class="rv spot-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surf p-8 transition-colors hover:border-white/20 md:col-span-2 [--d:0ms]">
+        <div class="spot pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"></div>
+        <img src="assets/imgs/buddy.webp" alt="Buddy app screens" loading="lazy" class="-mx-8 -mt-8 mb-6 h-52 w-[calc(100%+4rem)] max-w-none object-cover object-top">
+        <p class="font-mono text-xs text-ink3">Flutter app</p>
+        <h3 class="mt-3 text-2xl font-medium text-ink">Buddy</h3>
+        <p class="mt-3">Offline-first companion for your day and deen: chat, habits, prayer times and a private journal.</p>
+        <ul class="mt-auto flex flex-wrap gap-2 pt-8 font-mono text-xs"><li class="rounded-md border border-white/10 px-2 py-1">Flutter</li><li class="rounded-md border border-white/10 px-2 py-1">Gemini</li></ul>
+      </article>
+      <article class="rv spot-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surf p-8 transition-colors hover:border-white/20 md:col-span-4 [--d:80ms]">
+        <div class="spot pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"></div>
+        <img src="assets/imgs/translator.png" alt="Translator app" loading="lazy" class="-mx-8 -mt-8 mb-6 h-52 w-[calc(100%+4rem)] max-w-none object-cover object-top">
+        <p class="font-mono text-xs text-ink3">Web app</p>
+        <h3 class="mt-3 text-2xl font-medium text-ink">Language Translator</h3>
+        <p class="mt-3">Responsive translator in pure HTML, CSS and JavaScript, using the Google Translate API.</p>
+        <ul class="mt-auto flex flex-wrap gap-2 pt-8 font-mono text-xs"><li class="rounded-md border border-white/10 px-2 py-1">HTML</li><li class="rounded-md border border-white/10 px-2 py-1">CSS</li><li class="rounded-md border border-white/10 px-2 py-1">JavaScript</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- skills -->
+<section id="skills" class="border-t border-white/10 py-24">
+  <div class="mx-auto grid max-w-6xl items-start gap-16 px-6 lg:grid-cols-[1fr_1.4fr]">
+    <div class="rv"><p class="mb-4 font-mono text-sm text-acc">03 / skills</p><h2 class="text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl">Strongest where the web starts</h2><p class="mt-4">Web basics and Java lead. Flutter, AWS and agentic AI are the newer additions.</p></div>
+    <div id="bars" class="rv grid gap-4 font-mono text-sm"></div>
+  </div>
+</section>
+
+<!-- blog -->
+<section id="blog" class="border-t border-white/10 py-24">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="rv mb-14 max-w-xl"><p class="mb-4 font-mono text-sm text-acc">04 / blog</p><h2 class="text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl">Notes from building on AWS</h2></div>
+    <div class="grid gap-4 lg:grid-cols-3"><a href="blog/s3-for-uploads.html" data-a="left" class="rv group block rounded-2xl border border-white/10 bg-surf p-6 transition-colors hover:border-white/20" style="--d:0ms"><p class="font-mono text-xs text-ink3">S3 · Payments</p><h3 class="mt-3 text-xl font-medium text-ink">Why I stopped keeping uploads on the server</h3><p class="mt-3 text-sm">Why uploads belong in S3 and not on the web server, with presigned URLs, versioning and lifecycle rules explained simply.</p><span class="mt-4 inline-block text-sm text-acc">Read note <span class="inline-block transition-transform group-hover:translate-x-1">→</span></span></a><a href="blog/ecs-or-ec2.html" data-a="zoom" class="rv group block rounded-2xl border border-white/10 bg-surf p-6 transition-colors hover:border-white/20" style="--d:80ms"><p class="font-mono text-xs text-ink3">ECS · EC2</p><h3 class="mt-3 text-xl font-medium text-ink">ECS or plain EC2? How I decide</h3><p class="mt-3 text-sm">A practical way to choose between a single EC2 server and ECS containers for a small app.</p><span class="mt-4 inline-block text-sm text-acc">Read note <span class="inline-block transition-transform group-hover:translate-x-1">→</span></span></a><a href="blog/elasticache-basics.html" data-a="right" class="rv group block rounded-2xl border border-white/10 bg-surf p-6 transition-colors hover:border-white/20" style="--d:160ms"><p class="font-mono text-xs text-ink3">ElastiCache · Redis</p><h3 class="mt-3 text-xl font-medium text-ink">What I actually put in ElastiCache</h3><p class="mt-3 text-sm">What belongs in a Redis cache on AWS ElastiCache, and the one thing that never should.</p><span class="mt-4 inline-block text-sm text-acc">Read note <span class="inline-block transition-transform group-hover:translate-x-1">→</span></span></a></div>
+  </div>
+</section>
+
+<!-- cta -->
+<div class="py-8">
+  <div class="rv mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-8 rounded-3xl bg-acc px-8 py-12 text-[#1a1408] sm:mx-6 lg:mx-auto">
+    <div><h2 class="text-3xl font-medium tracking-tight">Want to work with me?</h2><p class="mt-2 text-[#1a1408]/75">Get in touch about your project.</p></div>
+    <a href="#contact" class="inline-flex h-11 items-center rounded-[10px] bg-[#1a1408] px-5 font-medium text-ink transition hover:bg-[#2b2210] active:scale-[.98]">Hire me</a>
+  </div>
+</div>
+
+<!-- contact -->
+<section id="contact" class="py-24">
+  <div class="mx-auto grid max-w-6xl items-start gap-16 px-6 lg:grid-cols-[1fr_1.2fr]">
+    <div class="rv"><p class="mb-4 font-mono text-sm text-acc">05 / contact</p><h2 class="text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl">Tell me about your project</h2></div>
+    <form class="rv grid gap-4 sm:grid-cols-2 [--d:100ms]" method="post" action="">
+      <input class="w-full rounded-[10px] border border-white/15 bg-surf px-4 py-3 text-ink outline-none transition-colors placeholder:text-ink3 focus:border-acc" placeholder="Name" aria-label="Name" required>
+      <input type="email" class="w-full rounded-[10px] border border-white/15 bg-surf px-4 py-3 text-ink outline-none transition-colors placeholder:text-ink3 focus:border-acc" placeholder="Email" aria-label="Email" required>
+      <textarea rows="6" class="w-full rounded-[10px] border border-white/15 bg-surf px-4 py-3 text-ink outline-none transition-colors placeholder:text-ink3 focus:border-acc sm:col-span-2" placeholder="Message" aria-label="Message"></textarea>
+      <button class="h-11 justify-self-start rounded-[10px] bg-acc px-5 font-medium text-[#1a1408] transition hover:bg-[#f5c27a] active:scale-[.98]">Send message</button>
+    </form>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 py-8 text-sm">
+  <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6"><span>Saqlain Ahmad</span>
+    <nav class="flex gap-6"><a class="hover:text-ink" href="#">GitHub</a><a class="hover:text-ink" href="#">LinkedIn</a><a class="hover:text-ink" href="#">Facebook</a><a class="hover:text-ink" href="#">Twitter</a></nav></div>
+</footer>
+
+<dialog id="dlg" class="m-auto w-[min(960px,92vw)] max-h-[90vh] overflow-auto rounded-3xl border border-white/15 bg-surf p-0 text-ink2 backdrop:bg-black/70 backdrop:backdrop-blur-sm">
+  <button id="x" class="absolute right-4 top-4 z-10 h-9 rounded-[10px] border border-white/15 bg-bg/80 px-3 text-sm text-ink hover:bg-bg" aria-label="Close">Close</button>
+  <img id="dimg" alt="" class="max-h-[60vh] w-full bg-bg object-contain">
+  <div class="p-8"><p id="dk" class="font-mono text-xs text-ink3"></p><h3 id="dt" class="mt-2 text-3xl font-medium text-ink"></h3><p id="dp" class="mt-3 max-w-2xl text-lg"></p><ul id="dg" class="mt-6 flex flex-wrap gap-2 font-mono text-xs"></ul></div>
+</dialog>
+<style>dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(12px)}}.spot-card{cursor:pointer}</style>
+<script>
+const d=document.getElementById('dlg');
+document.querySelectorAll('.spot-card').forEach(c=>c.addEventListener('click',()=>{
+  const im=c.querySelector('img'),q=s=>c.querySelector(s).innerHTML;
+  document.getElementById('dimg').hidden=!im; if(im){dimg.src=im.src;dimg.alt=im.alt}
+  dk.textContent=c.querySelector('p').textContent; dt.textContent=c.querySelector('h3').textContent;
+  dp.textContent=c.querySelector('h3 + p').textContent; dg.innerHTML=q('ul'); d.showModal();
+}));
+x.onclick=()=>d.close(); d.addEventListener('click',e=>{if(e.target===d)d.close()});
+</script>
+<script>
+const $ = s => document.querySelector(s);
+// mobile menu
+$('#menu').onclick = () => $('#links').classList.toggle('hidden');
+$('#links').onclick = () => $('#links').classList.add('hidden');
+// skill bars, built from data; top four get the accent
+[['HTML',90],['CSS',85],['JavaScript',80],['Java',80],['PHP',75],['Flutter',75],['MySQL',70],['Dart',70],['Agentic AI',65],['AWS',60],['Node.js',60]].forEach(([n,v],i)=>{
+  $('#bars').insertAdjacentHTML('beforeend',`<div class="grid grid-cols-[88px_1fr_40px] items-center gap-4"><span class="text-ink">${n}</span><div class="h-3 overflow-hidden rounded-md border border-white/10 bg-surf"><div class="fill h-full rounded-md ${i<4?'bg-acc':'bg-[#4a4943]'}" style="width:${v}%;--d:${i*60}ms"></div></div><output class="text-right text-ink3 tabular-nums" data-to="${v}">0%</output></div>`);
+});
+// reveal on scroll + count-up
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('output').forEach(o => { const t = +o.dataset.to, s = performance.now();
+    (function f(n){ const p = Math.min((n-s)/1000,1); o.textContent = Math.round(t*(1-Math.pow(1-p,3)))+(o.dataset.u??'%'); if(p<1) requestAnimationFrame(f); })(s); });
+}), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+// scroll progress
+addEventListener('scroll', () => $('#bar').style.transform = `scaleX(${scrollY/(document.body.scrollHeight-innerHeight)})`, { passive: true });
+// card spotlight follows cursor
+document.querySelectorAll('.spot-card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); const s = c.querySelector('.spot').style; s.setProperty('--x', e.clientX-r.left+'px'); s.setProperty('--y', e.clientY-r.top+'px'); }));
+// portrait parallax
+const st = $('#stage'), pt = $('#portrait');
+st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); pt.style.transform = `translate(${(e.clientX-r.left)/r.width*16-8}px,${(e.clientY-r.top)/r.height*10-5}px)`; });
+st.addEventListener('pointerleave', () => pt.style.transform = '');
+// varied entrances
+const A=(q,a)=>document.querySelectorAll(q).forEach((e,i)=>{e.dataset.a=typeof a=='function'?a(i):a});
+A('#about .rv:first-child','left');A('#about dl','right');A('#projects article',i=>['flip','zoom','blur','left','right','zoom'][i%6]);A('#skills .rv:first-child','left');A('#skills #bars','blur');A('#contact .rv:first-child','left');A('#contact form','right');A('main + div .rv, body > div.py-8 .rv','zoom');
+// 3D tilt on project cards
+document.querySelectorAll('.spot-card').forEach(c=>{c.classList.add('tilt');c.addEventListener('pointermove',e=>{if(!c.classList.contains('in'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+// magnetic buttons
+document.querySelectorAll('a.bg-acc,button.bg-acc').forEach(b=>{b.style.transition+=',transform .2s';b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+// word-by-word headline
+const h1=document.querySelector('h1');h1.innerHTML=h1.innerHTML.replace(/(<span[^>]*>[^<]*<\/span>)|([^<\s]+)/g,(m,sp,w)=>sp?sp:`<span class="inline-block animate-rise">${w}</span>`);h1.querySelectorAll('.animate-rise').forEach((w,i)=>w.style.animationDelay=100+i*90+'ms');
+// marquee
+$('#mq').innerHTML=[..."PHP Java JavaScript Flutter Dart MySQL AWS S3 ECS EC2 ElastiCache Node.js Agentic-AI".split(' '),..."PHP Java JavaScript Flutter Dart MySQL AWS S3 ECS EC2 ElastiCache Node.js Agentic-AI".split(' ')].map(t=>`<span>${t.replace('-',' ')}<i class="ml-12 text-acc not-italic">/</i></span>`).join('');
+// rotating word
+const W=['web apps','Flutter apps','payment flows','dashboards'];let wi=0;setInterval(()=>{const r=$('#rot');r.style.cssText='opacity:0;transform:translateY(-100%)';setTimeout(()=>{wi=(wi+1)%W.length;r.textContent=W[wi];r.style.cssText='transition:none;opacity:0;transform:translateY(100%)';r.offsetHeight;r.style.cssText='';},500)},2600);
+// cursor ring
+const ring=$('#ring');let mx=0,my=0,rx=0,ry=0;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;ring.style.opacity=1;const h=e.target.closest('a,button,.spot-card');ring.style.width=ring.style.height=h?'56px':'32px';ring.style.backgroundColor=h?'rgba(240,179,90,.25)':'transparent'});
+(function f(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.transform=`translate(${rx-ring.offsetWidth/2}px,${ry-ring.offsetHeight/2}px)`;requestAnimationFrame(f)})();
+// nav hides on scroll down, grid parallax
+let ly=0;addEventListener('scroll',()=>{const n=$('nav.sticky');n.style.transform=scrollY>ly&&scrollY>200?'translateY(-100%)':'';ly=scrollY;$('#grid').style.transform=`translateY(${scrollY*.12}px)`},{passive:true});
+</script>
+</body>
+</html>
